@@ -2,6 +2,8 @@
 
 # Spaces by Peakflo: MCP server
 
+[![Spaces by Peakflo MCP connector](https://glama.ai/mcp/connectors/ai.peakflo/spaces/badges/score.svg)](https://glama.ai/mcp/connectors/ai.peakflo/spaces)
+
 **Hand off repetitive work to the cloud. An agent or a human gets it done.**
 
 Spaces by Peakflo is a hosted (remote) [Model Context Protocol](https://modelcontextprotocol.io) server for finance and operations teams. Connect it to Claude, ChatGPT, Gemini, Cursor, VS Code or any MCP client, describe the job, and hand it off.
@@ -10,6 +12,7 @@ Spaces by Peakflo is a hosted (remote) [Model Context Protocol](https://modelcon
 - **Transport:** Streamable HTTP
 - **Auth:** OAuth 2.1 with PKCE (S256). Clients can register through dynamic client registration or a client ID metadata document. You sign up or sign in in the browser, so there are no API keys to paste.
 - **Website:** https://spaces.peakflo.ai · **Docs:** https://spaces.peakflo.ai/docs/mcp/
+- **Listed on:** [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ai.peakflo) (`ai.peakflo/spaces`) · [Glama](https://glama.ai/mcp/connectors/ai.peakflo/spaces)
 
 This repository contains no server code. It only holds the connection configs for each client and the directory metadata.
 
