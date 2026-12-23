@@ -49,6 +49,18 @@ The first time you connect, a browser window opens. Sign up or sign in, pick you
 
 Every tool has a title and read-only, destructive and open-world hints, so your assistant can ask before it changes anything. The tools you see follow your workspace role and permissions.
 
+## What the tools can change
+
+Spaces can **act** in your workspace, not only read it. With your role's permissions, your assistant can use tools that:
+
+- **Send:** create tasks that notify the people you assign (`task_create`, `task_update`); run workflows that send emails or messages (`workflow_execute`, `workflow_test_run`, and one `wf_*` tool per published workflow); call tools in apps you connected, such as email, accounting or ERP (`integration_mcp_tool_call`); and send a problem report to the Peakflo team after you agree (`feedback_submit`).
+- **Publish:** save and activate a workflow version, start a trial of an update, and set how a workflow starts, for example on a schedule or webhook (`workflow_save_version`, `experiment_request_trial`, `trigger_set`).
+- **Delete:** delete workflows, workflow steps and connections (`workflow_delete`, `workflow_delete_node`, `workflow_delete_edge`, `workflow_apply_edits`); delete or overwrite data-table rows, columns and tables, including write SQL (`table_delete`, `table_update`, `table_alter`, `table_sql_execute`); delete evaluation datasets and items; delete custom report properties; archive quality judges; cancel workflow and agent runs.
+- **Pay:** Spaces has no payment tool of its own, but its tools **can lead to real payments**. A workflow you run, an approval you complete (`task_complete`, which can resume a workflow that posts entries or releases a payment), or a tool in a connected accounting, ERP or banking app can create or release a payment.
+- **Change access:** assign or reassign tasks to people or agents (`task_create`, `task_update`), add skills to a task (`task_add_skills`), and ask to invite an agent into a chat (`agent_invite`; agents from outside the chat need a person's approval).
+
+Every tool carries `readOnlyHint`, `destructiveHint` and `openWorldHint` annotations. Tools that send, publish, delete, pay or change access are marked as writes, and destructive where the change is hard to undo, so your assistant asks you before it runs them. Spaces never acts beyond your own role and permissions, and you can revoke access at any time.
+
 ## Example prompts
 
 - "Every Monday at 9am Singapore time, have someone in finance send me the AR ageing summary."

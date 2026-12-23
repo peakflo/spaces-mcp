@@ -51,6 +51,8 @@ read-only / destructive hints; read them. This skill is the operating logic on t
    it returns, and never say the work is finished.
 5. **Recurring tasks** take a cron expression and a timezone. Restate the schedule in plain words
    ("every Monday at 9:00 Singapore time") so the user can check it.
-6. **Out of scope:** Spaces does not move money, make payments or trade. For such a request, say so; you
-   may offer to create a task for a person instead.
+6. **Payments:** don't transfer money, pay or trade on your own; for such a request, say so and offer to
+   create a task for a person. Running a workflow, completing an approval or calling a connected
+   accounting, ERP or banking app can create or release a payment, so tell the user plainly and get an
+   explicit yes first.
 7. Report results as returned, including failures.

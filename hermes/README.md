@@ -40,7 +40,7 @@ The package is `plugin.json`, `mcp.json` and the skill in `skills/spaces/`. It s
 - `mcp.json` runs the pinned `mcp-remote@0.1.49` through `npx`, which downloads it from npm on first use. It opens a local callback port for the sign-in and stores the OAuth tokens in `~/.mcp-auth`.
 - Every tool call goes to `api.peakflo.ai` and acts on your Spaces workspace with your own role and permissions. The server decides the tool set at runtime, so the pinned commit doesn't cover it.
 - `plugin.json` marks the server `untrusted`. Hermes asks before every tool the server doesn't mark read-only (creating tasks, running workflows, completing approvals, writing data, calling connected apps), and refuses those tools in cron and other unattended runs.
-- Spaces doesn't move money, make payments or trade. Creating a task queues work; it doesn't mean the work is done.
+- Spaces has no payment or trading tool, but running a workflow, completing an approval or calling a connected accounting, ERP or banking app can create or release a payment. Hermes asks before each of these. Creating a task queues work; it doesn't mean the work is done.
 - The package sends no telemetry.
 
 ## Disconnect

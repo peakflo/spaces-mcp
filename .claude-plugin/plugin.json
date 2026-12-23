@@ -1,12 +1,19 @@
 {
   "name": "peakflo-spaces",
-  "description": "Hand off repetitive finance and ops work to cloud agents or people.",
+  "description": "Hand off finance and ops work to cloud agents or people, query your Spaces workspace, and run workflows that can send, publish, delete, pay or change access, with confirmation.",
   "version": "1.0.0",
-  "author": { "name": "Peakflo", "url": "https://spaces.peakflo.ai" },
+  "author": {
+    "name": "Peakflo PTE LTD",
+    "email": "support@peakflo.co",
+    "url": "https://spaces.peakflo.ai"
+  },
   "homepage": "https://spaces.peakflo.ai/docs/mcp/",
   "repository": "https://github.com/peakflo/spaces-mcp",
   "license": "MIT",
   "mcpServers": {
-    "peakflo": { "type": "http", "url": "https://api.peakflo.ai/mcp" }
+    "peakflo": {
+      "type": "http",
+      "url": "https://api.peakflo.ai/mcp"
+    }
   }
 }
