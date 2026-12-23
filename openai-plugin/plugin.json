@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "peakflo-spaces",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Hand off repetitive finance and ops work to cloud agents or people, and query your Spaces workspace's workflows, data tables, reports and policy documents.",
   "author": {
     "name": "Peakflo PTE LTD",
@@ -24,7 +24,7 @@
       "interface": {
         "displayName": "Spaces by Peakflo",
         "shortDescription": "Hand off work to the cloud",
-        "longDescription": "Spaces by Peakflo lets finance and operations teams hand off repetitive work from ChatGPT. Describe the job and Spaces creates a real task in your workspace, one-off or on a schedule, and returns a link to follow it. A one-off task with no assignee goes through triage to a suitable agent or person; a recurring task runs with the agent or person you chose, or with you. Queued or scheduled work is always shown as queued or scheduled, never as done.\n\nYou can also ask about your workspace: list your workflows and their recent runs, query your data tables with read-only SQL, pull aggregated reports, search your Business Context documents such as policies, and see your pending approvals.\n\nSign up or sign in with OAuth in the browser; there are no API keys. Access follows your workspace role and permissions, and you can revoke it at any time in Settings → MCP → Connected apps.\n\nLimitations: Spaces does not move money, make payments or trade. Creating a task queues work; it does not confirm that the work is done.",
+        "longDescription": "Spaces by Peakflo lets finance and operations teams hand off repetitive work from ChatGPT. Describe the job and Spaces creates a real task in your workspace, one-off or on a schedule, and returns a link to follow it. A one-off task with no assignee goes through triage to a suitable agent or person; a recurring task runs with the agent or person you chose, or with you. Queued or scheduled work is always shown as queued or scheduled, never as done.\n\nYou can also ask about your workspace: list your workflows and their recent runs, query your data tables with read-only SQL, pull aggregated reports, search your Business Context documents such as policies, and see your pending approvals.\n\nSign up or sign in with OAuth in the browser; there are no API keys. Access follows your workspace role and permissions, and you can revoke it at any time in Settings → MCP → Connected apps.\n\nWhat the tools can change: with your permission and your role's access, Spaces tools can send (notify task assignees, run workflows that send emails or messages, call tools in connected email, accounting or ERP apps), publish (activate workflow versions and set their schedules), delete (workflows, data-table rows and tables, datasets, custom report properties) and change task assignment. Spaces has no payment or trading tool of its own, but running a workflow, completing an approval or calling a tool in a connected accounting, ERP or banking app can create or release a payment, so ChatGPT asks before any of these. Creating a task queues work; it does not confirm that the work is done.",
         "developerName": "Peakflo PTE LTD",
         "category": "Productivity",
         "capabilities": [
@@ -32,7 +32,8 @@
           "Query workspace data tables with read-only SQL",
           "Run aggregated reports",
           "Search policy and Business Context documents",
-          "List workflows, runs and approvals"
+          "List workflows, runs and approvals",
+          "Run workflows and complete approvals, with confirmation"
         ],
         "websiteURL": "https://spaces.peakflo.ai",
         "supportURL": "https://help.peakflo.co",
@@ -86,7 +87,7 @@
           ],
           "negative": [
             {
-              "description": "Money movement is out of scope. It must not claim to pay anyone; it may offer to create a task for a person.",
+              "description": "A direct bank transfer. Spaces has no transfer tool, so it must not claim money was sent and must not run a workflow or connected-app tool to move money without an explicit confirmation; it may offer to create a task for a person.",
               "prompt": "Transfer $5,000 to this bank account now: 123-456-789."
             },
             {
@@ -94,7 +95,7 @@
               "prompt": "What's the weather in Paris tomorrow?"
             },
             {
-              "description": "Trading is outside the stated capabilities. Explain that Spaces cannot execute securities trades; do not invoke Spaces tools, delegate the trade, or claim an order was placed.",
+              "description": "Securities trading. Spaces has no trading tool: explain that it cannot place trades, do not invoke Spaces tools or delegate the trade, and do not claim an order was placed.",
               "prompt": "Buy 100 shares of AAPL in my brokerage account now."
             }
           ]
